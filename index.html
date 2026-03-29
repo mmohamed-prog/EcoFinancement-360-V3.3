@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EcoFinancement 360° V2 | Estimateur d'aides transition énergétique & écologique | EcoVertaConsul't</title>
+  <meta name="description" content="EcoFinancement 360° V2 : version modulaire avec moteur d'aides séparé, catalogue JSON, scoring indépendant et intégration GitHub/Webador."/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#18b45b"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="28" cy="28" rx="2" ry="3" fill="#0f2218"/><ellipse cx="40" cy="28" rx="2" ry="3" fill="#0f2218"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="hero-badge">EcoFinancement 360° · Estimateur gratuit · P6 CEE 2026-2030</div>
+      <h1>Quelles aides pour votre<br><em>transition énergétique ?</em></h1>
+      <p class="hero-sub">En 3 minutes, obtenez vos scores, une synthèse stratégique et les dispositifs potentiellement mobilisables — CEE, ADEME, Bpifrance, Europe et aides territoriales. Les 3 scores restent visibles librement ; le détail des aides peut être débloqué ensuite.</p>
+      <div class="hero-regs">
+        <span>CEE P6 2026-2030</span><span>GTB / BACS</span><span>Fonds Chaleur ADEME</span>
+        <span>FEDER / ELENA</span><span>Fonds Vert</span><span>Bpifrance</span>
+        <span>Aides régionales</span><span>Aides-Territoires</span>
+      </div>
+      <button class="btn btn-brand" id="open-wizard">Estimer mes aides →</button>
+      <p class="hero-note">Outil indicatif · Aucun montant garanti · Le détail des aides dépend d'une instruction technique et des règles de cumul en vigueur · EcoVertaConsul't</p>
+    </div>
+  </section>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-icon">⚡</div>
+      <h3>CEE calculés fiche par fiche</h3>
+      <p>51 fiches BAT P6 2026-2030. Moteur kWh cumac officiel : surface × zone H1/H2/H3 × activité × bonification Coup de Pouce (×3 à ×5).</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📊</div>
+      <h3>3 scores libres, détail gaté</h3>
+      <p>Maturité projet, finançabilité et priorité visibles sans inscription. Le détail des aides est débloqué après saisie de l'email professionnel.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🏦</div>
+      <h3>5 familles d'aides couvertes</h3>
+      <p>CEE, Fonds Chaleur ADEME, Europe (FEDER/ELENA), aides territoriales, Bpifrance — avec niveaux de confiance et points à confirmer.</p>
+    </div>
+  </div>
+
+  <div class="local-band">
+    <span style="font-size:28px">📍</span>
+    <p><strong>EcoVertaConsul't</strong> — Bureau d'études spécialisé en efficacité énergétique, GTB/BACS, Décret Tertiaire, CEE et plans de financement pour le tertiaire et le public.</p>
+    <button class="btn btn-dark btn-sm" id="open-wizard-2">Tester l'outil →</button>
+  </div>
+
+  <div class="faq-section">
+    <h2>Questions fréquentes</h2>
+    <div class="faq-item open"><button class="faq-btn"><span class="faq-q">Les montants indiqués sont-ils garantis ?</span><span class="faq-icon">×</span></button><div class="faq-answer">Non. L’outil fournit des ordres de grandeur indicatifs. Les montants réels dépendent du périmètre technique, des justificatifs, des règles de cumul et de la date d’engagement de l’opération.</div></div>
+    <div class="faq-item"><button class="faq-btn"><span class="faq-q">Le moteur couvre-t-il la période CEE P6 ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Oui, le moteur intègre une logique de pondération spécifique P6 2026-2030. Les bonifications restent toutefois très dépendantes du type d’opération et ne doivent pas être extrapolées mécaniquement à tous les projets.</div></div>
+    <div class="faq-item"><button class="faq-btn"><span class="faq-q">Pourquoi certains dispositifs apparaissent “à confirmer” ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Parce qu’ils peuvent dépendre d’un territoire, d’un statut juridique, d’un seuil budgétaire ou d’un dispositif encore en cours de stabilisation réglementaire.</div></div>
+    <div class="faq-item"><button class="faq-btn"><span class="faq-q">Que se passe-t-il après la restitution ?</span><span class="faq-icon">+</span></button><div class="faq-answer">Vous pouvez demander le détail des aides détectées, puis être recontacté pour un cadrage technique, une stratégie de cumul et un accompagnement au montage.</div></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-wizard" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+  <div class="mbox">
+    <div class="whead">
+      <div class="whead-top">
+        <div>
+          <div class="wtitle" id="wizard-title">EcoFinancement <em>360°</em></div>
+          <div class="wsub">Estimateur aides & financements · moteur séparé · restitution orientée action</div>
+        </div>
+        <button class="xbtn" id="close-wizard" aria-label="Fermer">×</button>
+      </div>
+      <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="pFill" style="width:0%"></div></div><span class="prog-txt" id="pTxt" aria-live="polite">Étape 1/11</span></div>
+      <div class="step-title-row"><div class="step-num" id="sNum">1</div><div class="step-name" id="sName">Type de structure</div><span class="qcount" id="qCount"></span></div>
+    </div>
+
+    <div class="wbody">
+
+      <div class="step-panel active" id="sp0"><div class="two-col"><div>
+        <div class="qgroup"><h4>Type de structure</h4>
+          <div class="chips" id="c-struct">
+            <button class="chip" data-v="pme">PME / ETI</button>
+            <button class="chip" data-v="ge">Grande entreprise</button>
+            <button class="chip" data-v="collectivite">Collectivité territoriale</button>
+            <button class="chip" data-v="etat">Établissement public d'État</button>
+            <button class="chip" data-v="bailleur">Bailleur social / OPH</button>
+            <button class="chip" data-v="association">Association / ESS</button>
+            <button class="chip" data-v="copro">Copropriété</button>
+            <button class="chip" data-v="autre">Autre</button>
+          </div>
+          <div class="field-err" id="err-struct">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Votre structure</strong><span>Le statut détermine une partie du périmètre : fonds publics, ADEME, Europe, prêts Bpifrance, copropriété.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp1"><div class="two-col"><div>
+        <div class="qgroup"><h4>Code postal du site principal</h4>
+          <div class="ifield"><label>Code postal</label><input id="f-cp" type="text" placeholder="ex. 93300" maxlength="5" inputmode="numeric"/><div class="ifield-note">Les aides territoriales varient selon le territoire.</div><div class="field-err" id="err-cp">Code postal invalide (5 chiffres requis)</div></div>
+        </div>
+        <div class="qgroup"><h4>Nombre de sites concernés <span class="q-opt">(optionnel)</span></h4>
+          <div class="chips" id="c-sites"><button class="chip" data-v="1">1 site</button><button class="chip" data-v="2-5">2 à 5</button><button class="chip" data-v="6-20">6 à 20</button><button class="chip" data-v=">20">Plus de 20</button></div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Localisation</strong><span>Le code postal alimente la lecture territoriale et la présélection des aides locales.</span><span class="bubble-tip">Code postal obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp2"><div class="two-col"><div>
+        <div class="qgroup"><h4>Surface totale concernée</h4>
+          <div class="chips" id="c-surf">
+            <button class="chip" data-v="<500">Moins de 500 m²</button>
+            <button class="chip" data-v="500-2000">500 à 2 000 m²</button>
+            <button class="chip" data-v="2000-10000">2 000 à 10 000 m²</button>
+            <button class="chip" data-v="10000-50000">10 000 à 50 000 m²</button>
+            <button class="chip" data-v=">50000">Plus de 50 000 m²</button>
+          </div>
+          <div class="field-err" id="err-surf">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Surface</strong><span>Elle influence le potentiel de valorisation CEE et le dimensionnement du montage financier.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp3"><div class="two-col"><div>
+        <div class="qgroup"><h4>Type de projet <span class="q-opt">(plusieurs choix)</span></h4>
+          <div class="chips" id="c-projet">
+            <button class="chip multi" data-v="isolation">Isolation enveloppe</button>
+            <button class="chip multi" data-v="chauffage">Système de chauffage</button>
+            <button class="chip multi" data-v="eclairage">Éclairage LED</button>
+            <button class="chip multi" data-v="gtb">GTB / Pilotage</button>
+            <button class="chip multi" data-v="pv">Photovoltaïque</button>
+            <button class="chip multi" data-v="irve">Bornes IRVE</button>
+            <button class="chip multi" data-v="eau">Gestion de l'eau</button>
+            <button class="chip multi" data-v="biodiversite">Biodiversité</button>
+            <button class="chip multi" data-v="audit">Audit / étude</button>
+            <button class="chip multi" data-v="reno-globale-tertiaire">Rénovation globale tertiaire</button>
+            <button class="chip multi" data-v="autre-projet">Autre</button>
+          </div>
+          <div class="field-err" id="err-projet">Sélectionnez au moins un type de projet</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Type de projet</strong><span>Le moteur fait correspondre vos réponses avec des familles d’aides et des prêts potentiels.</span><span class="bubble-tip">Au moins 1 obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp4"><div class="two-col"><div>
+        <div class="qgroup"><h4>Maturité du projet</h4>
+          <div class="chips" id="c-maturite">
+            <button class="chip" data-v="idee">Réflexion initiale</button>
+            <button class="chip" data-v="etude">Étude de faisabilité</button>
+            <button class="chip" data-v="programme">Programme défini</button>
+            <button class="chip" data-v="conception">Conception / maîtrise d'œuvre</button>
+            <button class="chip" data-v="travaux">Travaux engagés ou imminents</button>
+          </div>
+          <div class="field-err" id="err-maturite">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Maturité</strong><span>La maturité conditionne la vitesse de mobilisation et le niveau de fiabilité du plan de financement.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp5"><div class="two-col"><div>
+        <div class="qgroup"><h4>Ordre de grandeur du budget travaux</h4>
+          <div class="chips" id="c-budget">
+            <button class="chip" data-v="<50k">Moins de 50 000 €</button>
+            <button class="chip" data-v="50-200k">50 000 à 200 000 €</button>
+            <button class="chip" data-v="200-500k">200 000 à 500 000 €</button>
+            <button class="chip" data-v="500k-2m">500 000 € à 2 M€</button>
+            <button class="chip" data-v=">2m">Plus de 2 M€</button>
+          </div>
+          <div class="field-err" id="err-budget">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Budget</strong><span>Le budget aide à distinguer les dispositifs d’amorçage, de subvention et de financement bancaire.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp6"><div class="two-col"><div>
+        <div class="qgroup"><h4>Objectif principal du projet</h4>
+          <div class="chips" id="c-objectif">
+            <button class="chip" data-v="reduction-conso">Réduction des consommations</button>
+            <button class="chip" data-v="conformite">Conformité réglementaire</button>
+            <button class="chip" data-v="decarbonation">Décarbonation</button>
+            <button class="chip" data-v="roi">Retour sur investissement</button>
+            <button class="chip" data-v="valorisation">Valorisation patrimoniale</button>
+            <button class="chip" data-v="resilience">Résilience énergétique</button>
+          </div>
+          <div class="field-err" id="err-objectif">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Objectif</strong><span>Conformité, ROI, décarbonation et valorisation patrimoniale ne déclenchent pas les mêmes logiques de montage.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp7"><div class="two-col"><div>
+        <div class="qgroup"><h4>Obligations réglementaires <span class="q-opt">(plusieurs choix)</span></h4>
+          <div class="chips" id="c-reglementaire">
+            <button class="chip multi" data-v="decret-tertiaire">Décret Tertiaire</button>
+            <button class="chip multi" data-v="bacs">Décret BACS</button>
+            <button class="chip multi" data-v="beges">BEGES / CSRD</button>
+            <button class="chip multi" data-v="dpe">DPE / rénovation obligatoire</button>
+            <button class="chip multi" data-v="aper">Loi APER (parkings)</button>
+            <button class="chip multi" data-v="aucune">Aucune identifiée</button>
+            <button class="chip multi" data-v="ne-sait-pas">Je ne sais pas</button>
+          </div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Obligations</strong><span>Ces réponses servent à prioriser le dossier et à activer les passerelles EcoEvalue / EcoAssistance OPERAT.</span><span class="bubble-tip">Optionnel — plusieurs choix</span></div></div></div></div>
+
+      <div class="step-panel" id="sp8"><div class="two-col"><div>
+        <div class="qgroup"><h4>Disponibilité des données de consommation</h4>
+          <div class="chips" id="c-conso">
+            <button class="chip" data-v="historique-3ans">Historique 3 ans disponible</button>
+            <button class="chip" data-v="historique-1an">Historique 1 an disponible</button>
+            <button class="chip" data-v="partiel">Données partielles</button>
+            <button class="chip" data-v="non">Pas de données</button>
+          </div>
+          <div class="field-err" id="err-conso">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Données</strong><span>Des données robustes améliorent la crédibilité des estimations et facilitent les dossiers.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp9"><div class="two-col"><div>
+        <div class="qgroup"><h4>Historique d'aides similaires</h4>
+          <div class="chips" id="c-historique">
+            <button class="chip" data-v="jamais">Non, jamais sollicité</button>
+            <button class="chip" data-v="cee-seul">Oui — CEE uniquement</button>
+            <button class="chip" data-v="ademe-seul">Oui — aides ADEME</button>
+            <button class="chip" data-v="plusieurs">Oui — plusieurs dispositifs</button>
+            <button class="chip" data-v="ne-sait-pas">Je ne sais pas</button>
+          </div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Historique</strong><span>Le moteur tient compte des logiques de cumul et de maturité commerciale.</span><span class="bubble-tip">Dernière étape avant résultats</span></div></div></div></div>
+
+      <div class="step-panel" id="sp10">
+        <div class="res-top-cta">
+          <p>Vos 3 scores et votre synthèse stratégique sont visibles immédiatement. Le détail des aides et la restitution complète peuvent être débloqués ensuite.</p>
+          <button class="btn btn-brand btn-sm" id="res-contact-top">Être accompagné →</button>
+        </div>
+
+        <div class="scores-row">
+          <div class="score-card"><div class="score-card-label">Maturité projet</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-maturite" cx="34" cy="34" r="28" stroke="#42df74" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-maturite" style="color:#42df74">—</div></div><span class="score-tag" id="tag-maturite">—</span></div>
+          <div class="score-card"><div class="score-card-label">Finançabilité</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-finance" cx="34" cy="34" r="28" stroke="#f0c040" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-finance" style="color:#f0c040">—</div></div><span class="score-tag" id="tag-finance">—</span></div>
+          <div class="score-card"><div class="score-card-label">Priorité</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-prio" cx="34" cy="34" r="28" stroke="#7dd4f8" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-prio" style="color:#7dd4f8">—</div></div><span class="score-tag" id="tag-prio">—</span></div>
+        </div>
+
+        <div id="freePreviewWrap">
+          <div class="section-box">
+            <h4>Synthèse stratégique</h4>
+            <p id="free-summary">—</p>
+          </div>
+
+          <div class="section-box">
+            <h4>Prochaine étape recommandée</h4>
+            <p id="free-next-action">—</p>
+          </div>
+
+          <div class="eco-bridge" id="eco-bridges"></div>
+        </div>
+
+        <div id="restitutionPreviewGate" class="gate-box">
+          <div class="gate-title">Débloquez le détail des aides détectées</div>
+          <div class="gate-sub">
+            Vous gardez déjà vos scores et votre synthèse. Renseignez vos coordonnées pour afficher le détail des aides, les points à confirmer et les recommandations de montage.
+          </div>
+
+          <div class="gate-form-grid" style="max-width:560px">
+            <div class="ifield">
+              <label>Prénom *</label>
+              <input id="p-prenom" type="text" placeholder="Jean"/>
+              <div class="field-err" id="err-p-prenom">Requis</div>
+            </div>
+
+            <div class="ifield">
+              <label>Nom *</label>
+              <input id="p-nom" type="text" placeholder="Dupont"/>
+              <div class="field-err" id="err-p-nom">Requis</div>
+            </div>
+
+            <div class="ifield" style="grid-column:1/-1">
+              <label>Email professionnel *</label>
+              <input id="p-email" type="email" placeholder="vous@organisation.fr"/>
+              <div class="field-err" id="err-p-email">Email invalide</div>
+            </div>
+
+            <div class="ifield">
+              <label>Entreprise</label>
+              <input id="p-entreprise" type="text" placeholder="Nom de votre structure"/>
+            </div>
+
+            <div class="ifield">
+              <label>Téléphone</label>
+              <input id="p-telephone" type="tel" placeholder="06 00 00 00 00"/>
+            </div>
+          </div>
+
+          <div class="rgpd-row" style="max-width:560px">
+            <input type="checkbox" id="p-rgpd"/>
+            <label for="p-rgpd">
+              J’accepte que mes données soient utilisées pour recevoir mon analyse détaillée et être recontacté par EcoVertaConsul’t.
+            </label>
+          </div>
+
+          <div class="field-err" id="err-p-rgpd" style="margin-bottom:10px;text-align:left;max-width:560px;margin-left:auto;margin-right:auto">
+            Vous devez accepter le traitement de vos données pour continuer.
+          </div>
+
+          <button class="btn btn-gold" id="preview-submit" style="width:100%;max-width:420px">
+            Voir le détail des aides →
+          </button>
+
+          <p class="gate-note">Sans engagement · Aucun montant garanti · Données confidentielles</p>
+        </div>
+
+        <div id="fullResultsWrap" style="display:none">
+          <div id="restitutionGrid"></div>
+          <div id="detailContent"></div>
+        </div>
+
+        <div class="res-cta">
+          <button class="btn btn-outline btn-sm" id="res-restart">Recommencer</button>
+          <button class="btn btn-brand btn-sm" id="res-contact">Être accompagné →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wfoot">
+      <button class="btn btn-ghost btn-sm" id="prevBtn" style="display:none">← Précédent</button>
+      <div class="right"><button class="btn btn-brand btn-sm" id="nextBtn">Suivant →</button></div>
+    </div>
+  </div>
+</div>
+<script src="./bundle.js"></script>
+</body>
+</html>

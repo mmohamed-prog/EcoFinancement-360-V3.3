@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EcoFinancement 360° — Estimateur d'aides | EcoVertaConsul't</title>
+  <style>
+    body{background:transparent;margin:0}
+    .embed-wrap{max-width:980px;margin:0 auto;padding:8px 12px}
+    .embed-card{background:linear-gradient(140deg,#131e22 0%,#1d2e34 55%,#0e1a1e 100%);border-radius:28px;padding:30px 26px;color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.2);position:relative;overflow:hidden}
+    .embed-card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 25%,rgba(24,180,91,.10) 0 60px,transparent 61px),radial-gradient(ellipse at 85% 15%,rgba(24,180,91,.07) 0 50px,transparent 51px);pointer-events:none}
+    .embed-inner{position:relative;z-index:2}
+    .embed-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(24,180,91,.14);border:1px solid rgba(24,180,91,.26);color:#7ff5aa;font-size:11px;font-weight:800;letter-spacing:.06em;margin-bottom:14px}
+    .embed-title{font-size:clamp(26px,4vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.0;margin-bottom:12px;color:#fff}
+    .embed-title em{font-style:normal;color:#42df74}
+    .embed-sub{color:rgba(255,255,255,.70);font-size:14px;line-height:1.65;max-width:620px;margin-bottom:18px}
+    .embed-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+    .embed-badges span{padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.62);font-size:11px;font-weight:700}
+    .embed-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .embed-note{margin-top:12px;font-size:11px;color:rgba(255,255,255,.36);line-height:1.5}
+    @media(max-width:600px){.embed-actions .btn{width:100%;justify-content:center}}
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f0eeeb;--card:#fff;--ink:#23211f;--muted:#66605c;--line:#ddd5cd;
+      --dark:#182126;--brand:#18b45b;--brand2:#42df74;--brandSoft:#e8f6ee;
+      --gold:#c8960e;--gold2:#f0c040;--blue:#4aa7dc;--blue2:#7dd4f8;
+      --purple:#8a69d4;--red:#e05b4a;
+      --shadow:0 14px 36px rgba(0,0,0,.08);--shadowDark:0 24px 60px rgba(0,0,0,.28);
+      --rxl:28px;--rlg:20px;--rmd:14px;
+    }
+    html,body{scroll-behavior:smooth}
+    body{font-family:Segoe UI,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+    button,input,textarea{font-family:inherit}
+    .wrap{max-width:1240px;margin:0 auto;padding:20px 14px 44px}
+    .hero{position:relative;overflow:hidden;border-radius:var(--rxl);background:linear-gradient(140deg,#131e22 0%,#1d2e34 55%,#0e1a1e 100%);padding:50px 28px 42px;text-align:center;margin-bottom:20px}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 25%,rgba(24,180,91,.12) 0 80px,transparent 81px),radial-gradient(ellipse at 85% 15%,rgba(24,180,91,.08) 0 70px,transparent 71px)}
+    .hero-in{position:relative;z-index:2}
+    .hero-mascot{width:72px;height:72px;margin:0 auto 16px;filter:drop-shadow(0 8px 18px rgba(24,180,91,.35))}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(24,180,91,.16);border:1px solid rgba(24,180,91,.28);color:#7ff5aa;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:18px}
+    .hero h1{color:#fff;font-size:clamp(24px,4vw,50px);line-height:1;letter-spacing:-.04em;font-weight:900;margin-bottom:12px}
+    .hero h1 em{font-style:normal;color:var(--brand2)}
+    .hero-sub{color:rgba(255,255,255,.68);font-size:15px;line-height:1.65;max-width:760px;margin:0 auto 24px}
+    .hero-regs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:24px}
+    .hero-regs span{padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.62);font-size:11px;font-weight:600}
+    .hero-note{margin-top:12px;font-size:12px;color:rgba(255,255,255,.38);line-height:1.5}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:none;border-radius:16px;cursor:pointer;font-size:15px;font-weight:800;transition:.16s ease;text-decoration:none}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .btn-brand{background:linear-gradient(175deg,var(--brand2),var(--brand));color:#fff;box-shadow:0 12px 26px rgba(24,180,91,.24)}
+    .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.14)}
+    .btn-outline{background:#fff;color:#1a7a3a;border:2px solid #a4d4b2}
+    .btn-dark{background:var(--dark);color:#fff}
+    .btn-gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1000}
+    .btn-sm{min-height:44px;padding:0 20px;font-size:14px}
+    .btn-soft{background:#e8f6ee;color:#1a6e3a;border:1px solid #bfe6c9}
+    @keyframes pulse-green{0%,100%{box-shadow:0 12px 26px rgba(24,180,91,.24)}50%{box-shadow:0 12px 30px rgba(24,180,91,.55)}}
+    .btn-brand.pulse{animation:pulse-green .7s ease 2}
+
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+    .info-card{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+    .info-icon{width:48px;height:48px;border-radius:14px;background:#e8f6ee;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px}
+    .info-card h3{font-size:14px;font-weight:800;color:#1a6e3a;margin-bottom:6px}
+    .info-card p{font-size:12px;line-height:1.6;color:var(--muted)}
+
+    .local-band{background:#e8f6ee;border:1px solid #b8dfc5;border-radius:18px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+    .local-band p{font-size:13px;line-height:1.6;color:#246b3a;flex:1}
+    .local-band strong{color:var(--brand)}
+
+    .modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.62);backdrop-filter:blur(5px)}
+    .modal.open{display:flex}
+    .mbox{width:min(1180px,100%);max-height:93vh;overflow:hidden;border-radius:26px;background:linear-gradient(155deg,#1c2a30 0%,#131e22 100%);box-shadow:var(--shadowDark);color:#fff;display:flex;flex-direction:column}
+    .whead{padding:20px 24px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .whead-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .wtitle{font-size:clamp(20px,2.5vw,36px);line-height:1;font-weight:900;letter-spacing:-.04em}
+    .wtitle em{font-style:normal;color:var(--brand2)}
+    .wsub{font-size:13px;color:rgba(255,255,255,.5);margin-top:5px}
+    .xbtn{width:50px;height:50px;display:grid;place-items:center;border-radius:13px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-size:28px;line-height:1}
+    .prog-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .prog-bg{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+    .prog-fill{height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:999px;transition:width .3s ease}
+    .prog-txt{font-size:11px;color:rgba(255,255,255,.38);white-space:nowrap}
+    .step-title-row{display:flex;align-items:center;gap:10px}
+    .step-num{width:28px;height:28px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 28px}
+    .step-name{font-size:15px;font-weight:800;color:#fff}
+    .qcount{font-size:11px;color:rgba(255,255,255,.35);margin-left:auto}
+    .wbody{padding:18px 24px;overflow-y:auto;flex:1}
+    .step-panel{display:none}
+    .step-panel.active{display:block}
+    .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+    .qgroup{margin-bottom:18px}
+    .qgroup h4{font-size:15px;font-weight:800;color:#fff;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+    .q-opt{font-size:11px;color:rgba(255,255,255,.38);font-weight:400}
+
+    .chips{display:flex;flex-wrap:wrap;gap:7px}
+    .chip{border:none;border-radius:11px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.82);padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.14s;text-align:left}
+    .chip:hover{background:rgba(255,255,255,.16)}
+    .chip.on{background:var(--brand);color:#fff}
+    .chip.multi{border:1px solid transparent}
+    .chip.multi.on{background:rgba(24,180,91,.3);color:#7ff5aa;border:1px solid rgba(24,180,91,.4)}
+
+    .field-err{font-size:11px;color:#ff8a7a;margin-top:5px;display:none}
+    .field-err.show{display:block}
+
+    .ifield{margin-bottom:12px}
+    .ifield label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);margin-bottom:5px}
+    .ifield input{width:100%;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.07);color:#fff;padding:10px 13px;font-size:14px;outline:none;transition:.15s}
+    .ifield input:focus{border-color:var(--brand2);background:rgba(255,255,255,.11)}
+    .ifield input::placeholder{color:rgba(255,255,255,.32)}
+    .ifield-note{font-size:11px;color:rgba(255,255,255,.35);margin-top:4px}
+
+    .hlp{display:flex;flex-direction:column;justify-content:flex-start;padding-top:4px}
+    .hlp-mascot{width:72px;height:72px;margin:0 0 10px auto}
+    .bubble{background:#fff;color:#1a1614;border-radius:16px;padding:12px 15px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+    .bubble strong{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#1a6e3a}
+    .bubble span{display:block;font-size:12px;line-height:1.55;color:#66605c}
+    .bubble-tip{display:inline-flex;padding:3px 9px;border-radius:999px;background:#e8f6ee;color:#1a6e3a;font-size:11px;font-weight:700;margin-top:7px}
+
+    .wfoot{padding:12px 24px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .wfoot .right{display:flex;gap:10px}
+
+    .section-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+    .section-box h4{font-size:13px;font-weight:800;color:#fff;margin-bottom:10px}
+    .section-box p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.72)}
+
+    .scores-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    .score-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;text-align:center}
+    .score-card-label{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+    .score-ring{width:68px;height:68px;margin:0 auto 8px;position:relative}
+    .score-ring svg{transform:rotate(-90deg)}
+    .score-ring-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+    .score-ring-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:6}
+    .score-ring-fill{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+    .score-tag{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800}
+
+    .res-top-cta{background:rgba(24,180,91,.1);border:1px solid rgba(24,180,91,.22);border-radius:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+    .res-top-cta p{font-size:13px;color:rgba(255,255,255,.82);line-height:1.55;flex:1}
+    .eco-bridge{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+    .eco-bridge .btn{min-height:42px;padding:0 18px}
+
+    .aid-family{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+    .aid-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;cursor:pointer;user-select:none;transition:.15s}
+    .aid-header:hover{filter:brightness(1.08)}
+    .aid-header-left{display:flex;align-items:center;gap:12px}
+    .aid-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:0 0 36px;background:rgba(255,255,255,.08)}
+    .aid-name{font-size:13px;font-weight:800}
+    .aid-summary{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
+    .aid-badges{display:flex;align-items:center;gap:8px}
+    .conf-pill{padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+    .conf-pill.fort{background:rgba(24,180,91,.22);color:#7ff5aa}
+    .conf-pill.moyen{background:rgba(240,192,64,.18);color:#f0c040}
+    .conf-pill.confirmer{background:rgba(80,80,80,.22);color:rgba(255,255,255,.45)}
+    .aid-toggle{font-size:13px;color:rgba(255,255,255,.4);transition:.2s}
+    .aid-family.open .aid-toggle{transform:rotate(180deg)}
+    .aid-body{display:none;padding:0 14px 14px}
+    .aid-family.open .aid-body{display:block}
+    .aid-items{display:grid;gap:8px}
+    .aid-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+    .aid-item-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:3px}
+    .aid-item-desc{font-size:12px;color:rgba(255,255,255,.55);line-height:1.5}
+    .aid-item-meta{font-size:11px;color:#c4b0f5;margin-top:5px}
+    .aid-item-amt{text-align:right;white-space:nowrap}
+    .aid-item-amt-main{font-size:13px;font-weight:900;color:var(--gold2)}
+    .aid-item-amt-sub{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px}
+    .aid-disclaimer{font-size:11px;color:rgba(255,255,255,.35);font-style:italic;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);line-height:1.6}
+
+    .gate-box{background:rgba(240,192,64,.07);border:1px solid rgba(240,192,64,.22);border-radius:20px;padding:22px;margin-bottom:14px;text-align:center}
+    .gate-title{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:6px}
+    .gate-sub{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;max-width:660px;margin:0 auto 16px}
+    .gate-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;text-align:left;max-width:600px;margin-left:auto;margin-right:auto}
+    .gate-form-grid .ifield{margin-bottom:0}
+    .rgpd-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:14px;max-width:600px;margin-left:auto;margin-right:auto;text-align:left}
+    .rgpd-row input[type=checkbox]{width:15px;height:15px;margin-top:2px;accent-color:var(--brand2);flex:0 0 15px;cursor:pointer}
+    .rgpd-row label{font-size:11px;color:rgba(255,255,255,.45);line-height:1.55;cursor:pointer}
+    .gate-note{font-size:11px;color:rgba(255,255,255,.28);margin-top:8px}
+
+    .detail-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:13px 15px;margin-bottom:10px}
+    .detail-box h5{font-size:12px;font-weight:800;color:#fff;margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em}
+    .detail-row{display:flex;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12px}
+    .detail-row:last-child{border:none}
+    .detail-key{color:rgba(255,255,255,.45)}
+    .detail-val{font-weight:700;color:rgba(255,255,255,.82);text-align:right;max-width:60%}
+    .check-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(255,255,255,.75);margin-bottom:7px;line-height:1.5}
+    .check-item:last-child{margin-bottom:0}
+    .check-dot{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;flex:0 0 16px;margin-top:1px;background:rgba(240,192,64,.22);color:#f0c040}
+
+    .faq-section{background:var(--card);border-radius:24px;border:1px solid var(--line);padding:28px 24px;margin-top:20px;box-shadow:var(--shadow)}
+    .faq-section h2{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:18px;letter-spacing:-.03em}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-item:last-child{border:none}
+    .faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 0;background:transparent;border:none;cursor:pointer;text-align:left;gap:14px}
+    .faq-q{font-size:14px;font-weight:700;color:var(--ink)}
+    .faq-icon{width:28px;height:28px;border-radius:8px;background:#e8f6ee;color:var(--brand);display:grid;place-items:center;font-size:18px;font-weight:900;flex:0 0 28px;transition:.2s}
+    .faq-answer{display:none;padding:0 0 15px;font-size:13px;line-height:1.7;color:var(--muted)}
+    .faq-item.open .faq-answer{display:block}
+    .faq-item.open .faq-icon{background:var(--brand);color:#fff}
+    .res-cta{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+    @media(max-width:980px){
+      .info-grid,.scores-row,.gate-form-grid{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media(max-width:640px){
+      .wrap{padding:12px 10px 32px}
+      .hero{border-radius:20px;padding:36px 14px 30px}
+      .mbox{border-radius:20px}
+      .whead,.wbody{padding:14px 16px}
+      .wfoot{padding:10px 16px;flex-direction:column}
+      .wfoot .right{width:100%}
+      .wfoot .right .btn,.wfoot>.btn{width:100%}
+      .aid-item{grid-template-columns:1fr}
+      .aid-item-amt{text-align:left}
+    }
+
+.app-shell-note{margin:14px 0 20px;font-size:12px;color:var(--muted);text-align:center}
+.code-band{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-top:18px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.code-band p{font-size:12px;color:var(--muted);line-height:1.6;flex:1}
+@media(max-width:640px){.code-band{padding:14px}}
+
+  </style>
+</head>
+<body>
+  <div class="embed-wrap">
+    <div class="embed-card">
+      <div class="embed-inner">
+        <div class="embed-kicker">EcoFinancement 360° · CEE P6 2026-2030 · Estimateur gratuit</div>
+        <div class="embed-title">Quelles aides pour votre<br><em>transition énergétique ?</em></div>
+        <p class="embed-sub">En 3 minutes, obtenez vos scores, une synthèse stratégique et les dispositifs potentiellement mobilisables : CEE, ADEME, Bpifrance, Europe et aides territoriales.</p>
+        <div class="embed-badges">
+          <span>CEE P6 2026-2030</span>
+          <span>Fonds Chaleur ADEME</span>
+          <span>FEDER / ELENA</span>
+          <span>Fonds Vert</span>
+          <span>Bpifrance</span>
+          <span>Aides régionales</span>
+        </div>
+        <div class="embed-actions">
+          <button class="btn btn-brand" id="open-wizard" style="font-family:inherit">Estimer mes aides →</button>
+          <a class="btn btn-ghost btn-sm" href="https://www.ecovertaconsult.com/ecofinancement-360" style="font-family:inherit" target="_blank" rel="noopener">Version complète</a>
+        </div>
+        <p class="embed-note">Outil indicatif · Aucun montant garanti · EcoVertaConsul't · contact@ecovertaconsult.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-wizard" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+  <div class="mbox">
+    <div class="whead">
+      <div class="whead-top">
+        <div>
+          <div class="wtitle" id="wizard-title">EcoFinancement <em>360°</em></div>
+          <div class="wsub">Estimateur aides & financements · moteur séparé · restitution orientée action</div>
+        </div>
+        <button class="xbtn" id="close-wizard" aria-label="Fermer">×</button>
+      </div>
+      <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="pFill" style="width:0%"></div></div><span class="prog-txt" id="pTxt" aria-live="polite">Étape 1/11</span></div>
+      <div class="step-title-row"><div class="step-num" id="sNum">1</div><div class="step-name" id="sName">Type de structure</div><span class="qcount" id="qCount"></span></div>
+    </div>
+
+    <div class="wbody">
+
+      <div class="step-panel active" id="sp0"><div class="two-col"><div>
+        <div class="qgroup"><h4>Type de structure</h4>
+          <div class="chips" id="c-struct">
+            <button class="chip" data-v="pme">PME / ETI</button>
+            <button class="chip" data-v="ge">Grande entreprise</button>
+            <button class="chip" data-v="collectivite">Collectivité territoriale</button>
+            <button class="chip" data-v="etat">Établissement public d'État</button>
+            <button class="chip" data-v="bailleur">Bailleur social / OPH</button>
+            <button class="chip" data-v="association">Association / ESS</button>
+            <button class="chip" data-v="copro">Copropriété</button>
+            <button class="chip" data-v="autre">Autre</button>
+          </div>
+          <div class="field-err" id="err-struct">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Votre structure</strong><span>Le statut détermine une partie du périmètre : fonds publics, ADEME, Europe, prêts Bpifrance, copropriété.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp1"><div class="two-col"><div>
+        <div class="qgroup"><h4>Code postal du site principal</h4>
+          <div class="ifield"><label>Code postal</label><input id="f-cp" type="text" placeholder="ex. 93300" maxlength="5" inputmode="numeric"/><div class="ifield-note">Les aides territoriales varient selon le territoire.</div><div class="field-err" id="err-cp">Code postal invalide (5 chiffres requis)</div></div>
+        </div>
+        <div class="qgroup"><h4>Nombre de sites concernés <span class="q-opt">(optionnel)</span></h4>
+          <div class="chips" id="c-sites"><button class="chip" data-v="1">1 site</button><button class="chip" data-v="2-5">2 à 5</button><button class="chip" data-v="6-20">6 à 20</button><button class="chip" data-v=">20">Plus de 20</button></div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Localisation</strong><span>Le code postal alimente la lecture territoriale et la présélection des aides locales.</span><span class="bubble-tip">Code postal obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp2"><div class="two-col"><div>
+        <div class="qgroup"><h4>Surface totale concernée</h4>
+          <div class="chips" id="c-surf">
+            <button class="chip" data-v="<500">Moins de 500 m²</button>
+            <button class="chip" data-v="500-2000">500 à 2 000 m²</button>
+            <button class="chip" data-v="2000-10000">2 000 à 10 000 m²</button>
+            <button class="chip" data-v="10000-50000">10 000 à 50 000 m²</button>
+            <button class="chip" data-v=">50000">Plus de 50 000 m²</button>
+          </div>
+          <div class="field-err" id="err-surf">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Surface</strong><span>Elle influence le potentiel de valorisation CEE et le dimensionnement du montage financier.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp3"><div class="two-col"><div>
+        <div class="qgroup"><h4>Type de projet <span class="q-opt">(plusieurs choix)</span></h4>
+          <div class="chips" id="c-projet">
+            <button class="chip multi" data-v="isolation">Isolation enveloppe</button>
+            <button class="chip multi" data-v="chauffage">Système de chauffage</button>
+            <button class="chip multi" data-v="eclairage">Éclairage LED</button>
+            <button class="chip multi" data-v="gtb">GTB / Pilotage</button>
+            <button class="chip multi" data-v="pv">Photovoltaïque</button>
+            <button class="chip multi" data-v="irve">Bornes IRVE</button>
+            <button class="chip multi" data-v="eau">Gestion de l'eau</button>
+            <button class="chip multi" data-v="biodiversite">Biodiversité</button>
+            <button class="chip multi" data-v="audit">Audit / étude</button>
+            <button class="chip multi" data-v="reno-globale-tertiaire">Rénovation globale tertiaire</button>
+            <button class="chip multi" data-v="autre-projet">Autre</button>
+          </div>
+          <div class="field-err" id="err-projet">Sélectionnez au moins un type de projet</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Type de projet</strong><span>Le moteur fait correspondre vos réponses avec des familles d’aides et des prêts potentiels.</span><span class="bubble-tip">Au moins 1 obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp4"><div class="two-col"><div>
+        <div class="qgroup"><h4>Maturité du projet</h4>
+          <div class="chips" id="c-maturite">
+            <button class="chip" data-v="idee">Réflexion initiale</button>
+            <button class="chip" data-v="etude">Étude de faisabilité</button>
+            <button class="chip" data-v="programme">Programme défini</button>
+            <button class="chip" data-v="conception">Conception / maîtrise d'œuvre</button>
+            <button class="chip" data-v="travaux">Travaux engagés ou imminents</button>
+          </div>
+          <div class="field-err" id="err-maturite">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Maturité</strong><span>La maturité conditionne la vitesse de mobilisation et le niveau de fiabilité du plan de financement.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp5"><div class="two-col"><div>
+        <div class="qgroup"><h4>Ordre de grandeur du budget travaux</h4>
+          <div class="chips" id="c-budget">
+            <button class="chip" data-v="<50k">Moins de 50 000 €</button>
+            <button class="chip" data-v="50-200k">50 000 à 200 000 €</button>
+            <button class="chip" data-v="200-500k">200 000 à 500 000 €</button>
+            <button class="chip" data-v="500k-2m">500 000 € à 2 M€</button>
+            <button class="chip" data-v=">2m">Plus de 2 M€</button>
+          </div>
+          <div class="field-err" id="err-budget">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Budget</strong><span>Le budget aide à distinguer les dispositifs d’amorçage, de subvention et de financement bancaire.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp6"><div class="two-col"><div>
+        <div class="qgroup"><h4>Objectif principal du projet</h4>
+          <div class="chips" id="c-objectif">
+            <button class="chip" data-v="reduction-conso">Réduction des consommations</button>
+            <button class="chip" data-v="conformite">Conformité réglementaire</button>
+            <button class="chip" data-v="decarbonation">Décarbonation</button>
+            <button class="chip" data-v="roi">Retour sur investissement</button>
+            <button class="chip" data-v="valorisation">Valorisation patrimoniale</button>
+            <button class="chip" data-v="resilience">Résilience énergétique</button>
+          </div>
+          <div class="field-err" id="err-objectif">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Objectif</strong><span>Conformité, ROI, décarbonation et valorisation patrimoniale ne déclenchent pas les mêmes logiques de montage.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp7"><div class="two-col"><div>
+        <div class="qgroup"><h4>Obligations réglementaires <span class="q-opt">(plusieurs choix)</span></h4>
+          <div class="chips" id="c-reglementaire">
+            <button class="chip multi" data-v="decret-tertiaire">Décret Tertiaire</button>
+            <button class="chip multi" data-v="bacs">Décret BACS</button>
+            <button class="chip multi" data-v="beges">BEGES / CSRD</button>
+            <button class="chip multi" data-v="dpe">DPE / rénovation obligatoire</button>
+            <button class="chip multi" data-v="aper">Loi APER (parkings)</button>
+            <button class="chip multi" data-v="aucune">Aucune identifiée</button>
+            <button class="chip multi" data-v="ne-sait-pas">Je ne sais pas</button>
+          </div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Obligations</strong><span>Ces réponses servent à prioriser le dossier et à activer les passerelles EcoEvalue / EcoAssistance OPERAT.</span><span class="bubble-tip">Optionnel — plusieurs choix</span></div></div></div></div>
+
+      <div class="step-panel" id="sp8"><div class="two-col"><div>
+        <div class="qgroup"><h4>Disponibilité des données de consommation</h4>
+          <div class="chips" id="c-conso">
+            <button class="chip" data-v="historique-3ans">Historique 3 ans disponible</button>
+            <button class="chip" data-v="historique-1an">Historique 1 an disponible</button>
+            <button class="chip" data-v="partiel">Données partielles</button>
+            <button class="chip" data-v="non">Pas de données</button>
+          </div>
+          <div class="field-err" id="err-conso">Ce champ est obligatoire</div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Données</strong><span>Des données robustes améliorent la crédibilité des estimations et facilitent les dossiers.</span><span class="bubble-tip">1 réponse obligatoire</span></div></div></div></div>
+
+      <div class="step-panel" id="sp9"><div class="two-col"><div>
+        <div class="qgroup"><h4>Historique d'aides similaires</h4>
+          <div class="chips" id="c-historique">
+            <button class="chip" data-v="jamais">Non, jamais sollicité</button>
+            <button class="chip" data-v="cee-seul">Oui — CEE uniquement</button>
+            <button class="chip" data-v="ademe-seul">Oui — aides ADEME</button>
+            <button class="chip" data-v="plusieurs">Oui — plusieurs dispositifs</button>
+            <button class="chip" data-v="ne-sait-pas">Je ne sais pas</button>
+          </div>
+        </div>
+      </div><div class="hlp"><div class="hlp-mascot">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M16 35c-7 0-11-5-11-11 0-9 8-15 16-15 2-5 7-8 13-8 9 0 16 7 16 16 8 0 14 6 14 14s-6 14-14 14H22c-4 8-9 12-14 14 3-5 5-10 4-15h4Z" fill="#42df74"/><ellipse cx="28" cy="27" rx="3.5" ry="6" fill="#fff"/><ellipse cx="40" cy="27" rx="3.5" ry="6" fill="#fff"/><path d="M27 39c3 2 7 2 10 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div><div class="bubble"><strong>Historique</strong><span>Le moteur tient compte des logiques de cumul et de maturité commerciale.</span><span class="bubble-tip">Dernière étape avant résultats</span></div></div></div></div>
+
+      <div class="step-panel" id="sp10">
+        <div class="res-top-cta">
+          <p>Vos 3 scores et votre synthèse stratégique sont visibles immédiatement. Le détail des aides et la restitution complète peuvent être débloqués ensuite.</p>
+          <button class="btn btn-brand btn-sm" id="res-contact-top">Être accompagné →</button>
+        </div>
+
+        <div class="scores-row">
+          <div class="score-card"><div class="score-card-label">Maturité projet</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-maturite" cx="34" cy="34" r="28" stroke="#42df74" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-maturite" style="color:#42df74">—</div></div><span class="score-tag" id="tag-maturite">—</span></div>
+          <div class="score-card"><div class="score-card-label">Finançabilité</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-finance" cx="34" cy="34" r="28" stroke="#f0c040" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-finance" style="color:#f0c040">—</div></div><span class="score-tag" id="tag-finance">—</span></div>
+          <div class="score-card"><div class="score-card-label">Priorité</div><div class="score-ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle class="score-ring-bg" cx="34" cy="34" r="28"/><circle class="score-ring-fill" id="ring-prio" cx="34" cy="34" r="28" stroke="#7dd4f8" stroke-dasharray="175.9" stroke-dashoffset="175.9"/></svg><div class="score-ring-val" id="val-prio" style="color:#7dd4f8">—</div></div><span class="score-tag" id="tag-prio">—</span></div>
+        </div>
+
+        <div id="freePreviewWrap">
+          <div class="section-box">
+            <h4>Synthèse stratégique</h4>
+            <p id="free-summary">—</p>
+          </div>
+
+          <div class="section-box">
+            <h4>Prochaine étape recommandée</h4>
+            <p id="free-next-action">—</p>
+          </div>
+
+          <div class="eco-bridge" id="eco-bridges"></div>
+        </div>
+
+        <div id="restitutionPreviewGate" class="gate-box">
+          <div class="gate-title">Débloquez le détail des aides détectées</div>
+          <div class="gate-sub">
+            Vous gardez déjà vos scores et votre synthèse. Renseignez vos coordonnées pour afficher le détail des aides, les points à confirmer et les recommandations de montage.
+          </div>
+
+          <div class="gate-form-grid" style="max-width:560px">
+            <div class="ifield">
+              <label>Prénom *</label>
+              <input id="p-prenom" type="text" placeholder="Jean"/>
+              <div class="field-err" id="err-p-prenom">Requis</div>
+            </div>
+
+            <div class="ifield">
+              <label>Nom *</label>
+              <input id="p-nom" type="text" placeholder="Dupont"/>
+              <div class="field-err" id="err-p-nom">Requis</div>
+            </div>
+
+            <div class="ifield" style="grid-column:1/-1">
+              <label>Email professionnel *</label>
+              <input id="p-email" type="email" placeholder="vous@organisation.fr"/>
+              <div class="field-err" id="err-p-email">Email invalide</div>
+            </div>
+
+            <div class="ifield">
+              <label>Entreprise</label>
+              <input id="p-entreprise" type="text" placeholder="Nom de votre structure"/>
+            </div>
+
+            <div class="ifield">
+              <label>Téléphone</label>
+              <input id="p-telephone" type="tel" placeholder="06 00 00 00 00"/>
+            </div>
+          </div>
+
+          <div class="rgpd-row" style="max-width:560px">
+            <input type="checkbox" id="p-rgpd"/>
+            <label for="p-rgpd">
+              J’accepte que mes données soient utilisées pour recevoir mon analyse détaillée et être recontacté par EcoVertaConsul’t.
+            </label>
+          </div>
+
+          <div class="field-err" id="err-p-rgpd" style="margin-bottom:10px;text-align:left;max-width:560px;margin-left:auto;margin-right:auto">
+            Vous devez accepter le traitement de vos données pour continuer.
+          </div>
+
+          <button class="btn btn-gold" id="preview-submit" style="width:100%;max-width:420px">
+            Voir le détail des aides →
+          </button>
+
+          <p class="gate-note">Sans engagement · Aucun montant garanti · Données confidentielles</p>
+        </div>
+
+        <div id="fullResultsWrap" style="display:none">
+          <div id="restitutionGrid"></div>
+          <div id="detailContent"></div>
+        </div>
+
+        <div class="res-cta">
+          <button class="btn btn-outline btn-sm" id="res-restart">Recommencer</button>
+          <button class="btn btn-brand btn-sm" id="res-contact">Être accompagné →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wfoot">
+      <button class="btn btn-ghost btn-sm" id="prevBtn" style="display:none">← Précédent</button>
+      <div class="right"><button class="btn btn-brand btn-sm" id="nextBtn">Suivant →</button></div>
+    </div>
+  </div>
+</div>
+
+  
+<script src="./bundle.js"></script>
+</body>
+</html>
